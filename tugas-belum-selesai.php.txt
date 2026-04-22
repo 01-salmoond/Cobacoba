@@ -1,0 +1,29 @@
+<?php
+// ============================================================
+// tugas-belum-selesai.php - Ringkasan Tugas Belum Selesai
+// Mengambil data dengan filter status='belum selesai'
+// ============================================================
+?>
+
+<div class="card shadow-sm">
+  <div class="card-header bg-warning">
+    <h6 class="mb-0"><i class="fa-solid fa-clock me-1"></i> Belum Selesai</h6>
+  </div>
+  <ul class="list-group list-group-flush">
+    <?php
+    // WHERE status='belum selesai': filter hanya yang belum dikerjakan
+    $sql    = "SELECT * FROM todolist WHERE status='belum selesai' ORDER BY id DESC";
+    $result = $con->query($sql);
+
+    if ($result->num_rows === 0) {
+      echo '<li class="list-group-item text-muted text-center small py-2">Semua tugas sudah selesai!</li>';
+    }
+
+    while ($data = $result->fetch_assoc()) { ?>
+      <li class="list-group-item small">
+        <!-- htmlspecialchars untuk mencegah XSS -->
+        <?= htmlspecialchars($data['taskname']) ?>
+      </li>
+    <?php } ?>
+  </ul>
+</div>

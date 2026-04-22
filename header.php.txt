@@ -1,0 +1,9 @@
+<!-- Header: tampil di bagian paling atas halaman -->
+<div class="app-header">
+  <div class="container text-center py-3">
+    <h1 class="header-title">
+      <i class="fa-solid fa-list-check me-2"></i> Tugas Harian
+    </h1>
+    <p class="header-sub">Catat, kelola, dan selesaikan tugasmu!</p>
+  </div>
+</div>

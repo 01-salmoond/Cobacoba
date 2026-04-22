@@ -1,0 +1,69 @@
+<!-- Modal Tambah Tugas -->
+<!-- id="modalTambahTugas" harus sama dengan data-bs-target di nav.php -->
+<!-- aria-hidden="true" berarti modal tersembunyi saat pertama load -->
+<div class="modal fade" id="modalTambahTugas" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+
+      <div class="modal-header bg-primary text-white">
+        <h5 class="modal-title">
+          <i class="fa-solid fa-plus me-1"></i> Tambah Tugas
+        </h5>
+        <!-- Tombol X untuk menutup modal -->
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+
+      <div class="modal-body">
+        <!-- method="POST": data form dikirim lewat POST, bukan URL -->
+        <!-- action="" artinya dikirim ke halaman yang sama (index.php) -->
+        <form action="" method="POST">
+
+          <!-- Input nama tugas -->
+          <div class="mb-2">
+            <label class="form-label">Nama Tugas</label>
+            <!-- name="taskname" digunakan di PHP: $_POST['taskname'] -->
+            <input type="text" class="form-control" name="taskname"
+              placeholder="Contoh: Belajar PHP" required>
+          </div>
+
+          <!-- Dropdown status -->
+          <div class="mb-2">
+            <label class="form-label">Status</label>
+            <select class="form-select" name="status" required>
+              <option value="" disabled selected>Pilih Status</option>
+              <option value="selesai">Selesai</option>
+              <option value="belum selesai">Belum Selesai</option>
+            </select>
+          </div>
+
+          <!-- Dropdown prioritas -->
+          <div class="mb-2">
+            <label class="form-label">Prioritas</label>
+            <select class="form-select" name="prioritas" required>
+              <option value="" disabled selected>Pilih Prioritas</option>
+              <option value="tinggi">Tinggi</option>
+              <option value="sedang">Sedang</option>
+              <option value="rendah">Rendah</option>
+            </select>
+          </div>
+
+          <!-- Input tanggal -->
+          <div class="mb-3">
+            <label class="form-label">Tanggal</label>
+            <input type="date" class="form-control" name="tanggal" required>
+          </div>
+
+          <div class="d-flex justify-content-end gap-2">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
+            <!-- name="tambahTugas" digunakan di PHP: isset($_POST["tambahTugas"]) -->
+            <button type="submit" name="tambahTugas" class="btn btn-primary">
+              <i class="fa-solid fa-save me-1"></i> Simpan
+            </button>
+          </div>
+
+        </form>
+      </div>
+
+    </div>
+  </div>
+</div>

@@ -1,0 +1,29 @@
+<?php
+// ============================================================
+// tugas-selesai.php - Ringkasan Tugas Sudah Selesai
+// Mengambil data dari database dengan filter status='selesai'
+// ============================================================
+?>
+
+<div class="card shadow-sm mb-3">
+  <div class="card-header bg-success text-white">
+    <h6 class="mb-0"><i class="fa-solid fa-circle-check me-1"></i> Tugas Selesai</h6>
+  </div>
+  <ul class="list-group list-group-flush">
+    <?php
+    // WHERE status='selesai': hanya ambil tugas yang sudah selesai
+    $sql    = "SELECT * FROM todolist WHERE status='selesai' ORDER BY id DESC";
+    $result = $con->query($sql);
+
+    if ($result->num_rows === 0) {
+      echo '<li class="list-group-item text-muted text-center small py-2">Belum ada tugas selesai.</li>';
+    }
+
+    while ($data = $result->fetch_assoc()) { ?>
+      <li class="list-group-item small text-decoration-line-through text-muted">
+        <!-- htmlspecialchars untuk mencegah XSS -->
+        <?= htmlspecialchars($data['taskname']) ?>
+      </li>
+    <?php } ?>
+  </ul>
+</div>
